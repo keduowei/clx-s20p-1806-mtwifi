@@ -1,0 +1,28 @@
+diff -ruN a/package/mtk/drivers/mt_wifi/Makefile b/package/mtk/drivers/mt_wifi/Makefile
+--- a/package/mtk/drivers/mt_wifi/Makefile	2026-12-29 20:27:38.098414300 +0800
++++ b/package/mtk/drivers/mt_wifi/Makefile	2026-12-29 20:27:38.187361700 +0800
+@@ -21,8 +21,8 @@
+ PKG_VERSION:=7.6.6.1-$(PKG_SUFFIX)
+ PATCH_DIR:=patches-7661
+ else
+-PKG_SOURCE:=mt79xx_20250408-705eb4.tar.xz
+-PKG_VERSION:=7.6.7.3-$(PKG_SUFFIX)
++PKG_SOURCE:=mt79xx_20231229-4012a0.tar.xz
++PKG_VERSION:=7.6.7.2-$(PKG_SUFFIX)
+ PATCH_DIR:=patches-7673
+ endif
+ 
+diff -ruN a/package/mtk/drivers/warp/Makefile b/package/mtk/drivers/warp/Makefile
+--- a/package/mtk/drivers/warp/Makefile	2026-12-29 20:27:38.121402500 +0800
++++ b/package/mtk/drivers/warp/Makefile	2026-12-29 20:27:38.208377000 +0800
+@@ -8,8 +8,8 @@
+ 
+ PKG_NAME:=warp
+ 
+-PKG_VERSION:=20250408-5f71ec
+-PKG_SOURCE:=warp_20250408-5f71ec.tar.xz
++PKG_VERSION:=20231229-5f71ec
++PKG_SOURCE:=warp_20231229-5f71ec.tar.xz
+ 
+ PKG_BUILD_DIR:=$(KERNEL_BUILD_DIR)/$(PKG_NAME)
+ PKG_KCONFIG:= \
