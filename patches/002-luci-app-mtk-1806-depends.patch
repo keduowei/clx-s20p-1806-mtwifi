@@ -1,0 +1,10 @@
+--- a/package/mtk/applications/luci-app-mtk/Makefile
++++ b/package/mtk/applications/luci-app-mtk/Makefile
+@@ -8,7 +8,7 @@
+ 
+ LUCI_TITLE:=MediaTek Proprietary Configuration.
+-LUCI_DEPENDS:=+datconf-lua
++LUCI_DEPENDS:=+datconf-lua +luci-lib-jsonc
+ LUCI_PKGARCH:=all
+ 
+ include $(TOPDIR)/feeds/luci/luci.mk

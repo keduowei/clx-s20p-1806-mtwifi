@@ -1,0 +1,19 @@
+--- a/modules/luci-mod-admin-full/luasrc/controller/admin/network.lua
++++ b/modules/luci-mod-admin-full/luasrc/controller/admin/network.lua
+@@ -34,12 +34,15 @@
+ 		end
+ 
+ 
++		-- [1806-mtwifi] Disable the stock mac80211 Wireless menu.
++		-- MTK closed-source mt_wifi is configured by luci-app-mtk at
++		-- admin/network/wifi; registering both menus breaks wireless config.
+ 		local has_wifi = false
+ 
+ 		uci:foreach("wireless", "wifi-device",
+ 			function(s)
+-				has_wifi = true
++				-- has_wifi = true
+ 				return false
+ 			end)
+ 
+ 		if has_wifi then
