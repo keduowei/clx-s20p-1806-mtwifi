@@ -57,6 +57,14 @@ rm -rf package/mtk/drivers/mt_wifi/patches-7673
 cp -r "$ROOT/patches/saenguine-7672" package/mtk/drivers/mt_wifi/patches-7673
 rm -f package/mtk/drivers/mt_wifi/patches-7673/SHA256SUMS
 (cd package/mtk/drivers/mt_wifi/patches-7673 && sha256sum -c "$ROOT/patches/saenguine-7672/SHA256SUMS" >/dev/null)
+# Upstream tree ships dl/ without warp_20231229-5f71ec.tar.xz; fetch if missing.
+DL_BASE="https://raw.githubusercontent.com/BGzEroll/immortalwrt-mt798x-source/openwrt-21.02/dl"
+for tarball in mt79xx_20231229-4012a0.tar.xz warp_20231229-5f71ec.tar.xz; do
+    if [ ! -s "dl/$tarball" ]; then
+        echo "  fetching dl/$tarball"
+        curl -fsSL -o "dl/$tarball" "${DL_BASE}/${tarball}"
+    fi
+done
 
 echo "==> 7/9 Adapt MTK LuCI i18n directory (18.06 luci.mk expects po/zh-cn)"
 for d in package/mtk/applications/luci-app-*; do
