@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build CLX S20P firmware: Linux 5.4 + MTK closed-source mt_wifi 7.6.6.1 + LuCI 18.06 (Lua UI)
+# Build CLX S20P firmware: Linux 5.4 + MTK closed-source mt_wifi 7.6.7.2 (SAEnguine patched) + LuCI 18.06 (Lua UI)
 #
 # This repo contains only the modifications on top of:
 #   https://github.com/SmartRouterZone/CLX-S20P  (branch: 21.02-mtk-k5.4)
@@ -24,22 +24,22 @@ if printf '%s' "$ROOT" | LC_ALL=C grep -q '[^ -~]'; then
     exit 1
 fi
 
-echo "==> 1/8 Fetch upstream S20P 5.4 closed-source WiFi tree"
+echo "==> 1/9 Fetch upstream S20P 5.4 closed-source WiFi tree"
 if [ ! -d "$SRC/.git" ]; then
     git clone --depth=1 -b 21.02-mtk-k5.4 https://github.com/SmartRouterZone/CLX-S20P.git "$SRC"
 fi
 cd "$SRC"
 
-echo "==> 2/8 Prepare .config (mt7986-ax6000 template + S20P/1806 overrides)"
+echo "==> 2/9 Prepare .config (mt7986-ax6000 template + S20P/1806 overrides)"
 cp -f defconfig/mt7986-ax6000.config .config
 sed -i '/^CONFIG_TARGET_DEVICE_mediatek_mt7986_DEVICE_/s/^/# /' .config
 sed -i '/^CONFIG_TARGET_DEVICE_PACKAGES_mediatek_mt7986_DEVICE_/s/^/# /' .config
 cat "$ROOT/config/s20p-1806-override.config" >> .config
 
-echo "==> 3/8 Switch LuCI feed to 18.06"
+echo "==> 3/9 Switch LuCI feed to 18.06"
 cp -f "$ROOT/feeds.conf.default" feeds.conf.default
 
-echo "==> 4/8 Update feeds"
+echo "==> 4/9 Update feeds"
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 
