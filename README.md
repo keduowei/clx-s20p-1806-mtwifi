@@ -25,6 +25,7 @@
 | `patches/001-luci-1806-disable-mac80211-wireless.patch` | 禁用 18.06 `luci-mod-admin-full` 的 mac80211 无线菜单，避免与 `luci-app-mtk` 双菜单冲突 |
 | `patches/002-luci-app-mtk-1806-depends.patch` | `luci-app-mtk` 依赖补 `+luci-lib-jsonc` |
 | `patches/003-saenguine-7672-mt_wifi.patch` | 保留 `_7673` Kconfig 外壳，把驱动 tarball 切到 7.6.7.2 |
+| `patches/004-default-settings-luci-1806-depends.patch` | `default-settings` 依赖从 21.02 的 `luci-lib-base` 改为 18.06 的 `luci-base`，避免 opkg 安装失败 |
 | `patches/saenguine-7672/` | 27 个 SAEnguine / Fortify / RRM / QoS / 端口安全补丁及 `SHA256SUMS` |
 
 ## 一、编译环境依赖

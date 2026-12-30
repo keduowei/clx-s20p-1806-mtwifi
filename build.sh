@@ -46,6 +46,8 @@ echo "==> 4/9 Update feeds"
 echo "==> 5/9 Apply 18.06 compatibility patches"
 (cd feeds/luci && patch -N -p1 < "$ROOT/patches/001-luci-1806-disable-mac80211-wireless.patch") || echo "  (patch 001 already applied)"
 patch -N -p1 < "$ROOT/patches/002-luci-app-mtk-1806-depends.patch" || echo "  (patch 002 already applied)"
+# 18.06 LuCI has no standalone luci-lib-base; default-settings must depend on luci-base
+patch -N -p1 < "$ROOT/patches/004-default-settings-luci-1806-depends.patch" || echo "  (patch 004 already applied)"
 
 echo "==> 6/9 Harden mt_wifi against SAEnguine (7.6.7.2 source + 27 verified patches)"
 # Patch 003 switches the 7673 Kconfig shell to mt79xx_20231229-4012a0.tar.xz
